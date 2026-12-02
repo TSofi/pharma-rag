@@ -830,6 +830,12 @@ def _ask(question: str, top_k: int | None, answer_language: str, market: str) ->
         return finish({**base, "answer": text, "found": False, "mode": mode,
                        "playful": mode == "playful", "sources": [], "model": llm.model_used()})
 
+    # No product named ("can I drink water?"): searching every leaflet of the country would return some random
+    # product's leaflet and the answer would talk about "the medication" as if the user had named it. Leaflet
+    # answers are only meaningful for a named medicine, so this goes the general-information (orange) way.
+    if not drugs and config.REQUIRE_NAMED_PRODUCT:
+        return not_found()
+
     # 1) RETRIEVE
     # Hybrid retrieval: take more candidates from the vector search, then re-rank them with a small
     # keyword bonus, so a passage that literally mentions "alkohol" beats one that is only "about ibuprofen".

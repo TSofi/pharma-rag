@@ -65,6 +65,8 @@ MIN_SCORE_MULTI = float(os.getenv("MIN_SCORE_MULTI", "0.35"))  # the multilingua
 
 # --- Markets ------------------------------------------------------------------
 US_FULL = (ROOT / "data" / "markets" / "us.json").exists()
+# Leaflet (violet) answers only when the question names a medicine; otherwise general info (orange).
+REQUIRE_NAMED_PRODUCT = os.getenv("REQUIRE_NAMED_PRODUCT", "1") != "0"
 # Each market = one Qdrant collection built from that country's official register.
 MARKETS = {
     # Full US register (scripts/fetch_us.py) once it's indexed; the 44-drug starter collection before that.

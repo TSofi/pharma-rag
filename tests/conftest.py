@@ -31,6 +31,9 @@ def fake_labels(tmp_path, monkeypatch):
     path = tmp_path / "labels.jsonl"
     path.write_text("\n".join(json.dumps(r) for r in LABELS), encoding="utf-8")
     monkeypatch.setattr(config, "DATA_FILE", path)
+    # Most tests ask product-less questions against fake sources to test citations, languages, etc.
+    # The "a medicine must be named" rule has its own tests (test_named_product.py).
+    monkeypatch.setattr(config, "REQUIRE_NAMED_PRODUCT", False)
     for fn in (rag.drug_aliases, rag.drug_brands):
         fn.cache_clear()
     yield
